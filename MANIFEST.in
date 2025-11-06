@@ -1,0 +1,28 @@
+# Include documentation
+include README.md
+include INSTALL.md
+include QUICKSTART.md
+include DASHBOARD_GUIDE.md
+include PROJECT_SUMMARY.md
+include RUN_INSTRUCTIONS.txt
+include LICENSE
+
+# Include configuration
+include config.yaml
+include requirements.txt
+
+# Include examples
+recursive-include examples *.py *.yaml
+
+# Include tests
+recursive-include tests *.py
+
+# Include utilities
+recursive-include utils *.py
+
+# Exclude unnecessary files
+exclude .gitignore
+exclude verify_installation.py
+recursive-exclude * __pycache__
+recursive-exclude * *.py[co]
+recursive-exclude results *

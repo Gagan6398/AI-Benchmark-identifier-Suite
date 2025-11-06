@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  ai-benchmark:
+    build: .
+    image: ai-benchmark-suite:latest
+    container_name: ai-benchmark
+    volumes:
+      # Mount results directory to persist data
+      - ./results:/app/results
+      # Mount config for easy editing
+      - ./config.yaml:/app/config.yaml:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    # For GPU support (requires nvidia-docker)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    command: python main.py --quick
+    stdin_open: true
+    tty: true

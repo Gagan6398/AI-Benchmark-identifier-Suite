@@ -1,0 +1,189 @@
+================================================================================
+AI MODEL PERFORMANCE BENCHMARKING SUITE - RUN INSTRUCTIONS
+================================================================================
+
+QUICK START (5 MINUTES)
+-----------------------
+
+1. Verify Installation:
+   python verify_installation.py
+
+2. Check Your GPU:
+   python main.py --list-gpus
+
+3. Run Quick Benchmark:
+   python main.py --quick
+
+4. View Results:
+   Open: results/benchmark_report_TIMESTAMP.html
+
+
+DETAILED USAGE
+--------------
+
+Basic Commands:
+  python main.py                    # Run with default config.yaml
+  python main.py --quick            # Quick benchmark (reduced iterations)
+  python main.py --list-gpus        # Display GPU information
+  python main.py --no-plots         # Skip visualization generation
+
+Custom Configuration:
+  python main.py --config examples/vision_benchmark.yaml
+  python main.py --config examples/nlp_benchmark.yaml
+  python main.py --output-dir ./my_results
+
+Example Scripts:
+  python examples/custom_benchmark.py      # Programmatic usage
+  python examples/compare_models.py        # Model comparison
+
+Analysis Utilities:
+  python utils/analyze_results.py results/benchmark_results_*.json
+  python utils/export_csv.py results/benchmark_results_*.json --format excel
+
+
+WHAT GETS BENCHMARKED
+---------------------
+
+Default Models:
+  - resnet50 (Vision)
+  - bert-base-uncased (NLP)
+  - gpt2 (NLP)
+
+Batch Sizes: 1, 4, 8, 16, 32
+Precisions: FP32, FP16
+Iterations: 10 warmup + 100 measurement
+
+
+METRICS COLLECTED
+-----------------
+
+Performance:
+  - Latency (mean, median, P95, P99)
+  - Throughput (samples/second)
+
+Resources:
+  - Memory usage (allocated, reserved, peak)
+  - GPU utilization percentage
+
+Energy:
+  - Power draw (Watts)
+  - Energy consumed (Joules)
+
+
+OUTPUT FILES
+------------
+
+Generated in ./results/ directory:
+  - benchmark_results_TIMESTAMP.json     # All metrics (machine-readable)
+  - benchmark_results_TIMESTAMP.csv      # Tabular format
+  - benchmark_report_TIMESTAMP.html      # Interactive web report
+  - latency_comparison_TIMESTAMP.png     # Latency chart
+  - throughput_comparison_TIMESTAMP.png  # Throughput chart
+  - memory_usage_TIMESTAMP.png          # Memory chart
+  - energy_efficiency_TIMESTAMP.png     # Energy chart
+
+
+CUSTOMIZATION
+-------------
+
+Edit config.yaml to:
+  - Add/remove models
+  - Change batch sizes
+  - Adjust iteration counts
+  - Select output formats
+  - Configure metrics collection
+
+
+TROUBLESHOOTING
+---------------
+
+"CUDA not available":
+  - Install NVIDIA drivers
+  - Reinstall PyTorch with CUDA
+
+"Out of memory":
+  - Reduce batch sizes in config.yaml
+  - Use FP16 instead of FP32
+  - Close other GPU applications
+
+"Model download failed":
+  - Check internet connection
+  - Ensure sufficient disk space
+
+
+FOR MORE HELP
+-------------
+
+Documentation:
+  - README.md - Complete documentation
+  - INSTALL.md - Installation guide
+  - QUICKSTART.md - Quick start guide
+  - PROJECT_SUMMARY.md - Technical overview
+
+
+TYPICAL WORKFLOW
+----------------
+
+1. Install dependencies:
+   pip install -r requirements.txt
+
+2. Verify installation:
+   python verify_installation.py
+
+3. Check system:
+   python main.py --list-gpus
+
+4. Run quick test:
+   python main.py --quick
+
+5. Customize config:
+   Edit config.yaml with your models
+
+6. Run full benchmark:
+   python main.py
+
+7. Analyze results:
+   python utils/analyze_results.py results/benchmark_results_*.json
+
+8. Export to Excel:
+   python utils/export_csv.py results/benchmark_results_*.json --format excel
+
+
+EXAMPLE RESULTS
+---------------
+
+Typical output for ResNet50 on RTX 3080:
+  Latency (mean): 12.45 ms
+  Latency (p95): 13.20 ms
+  Throughput: 80.32 samples/sec
+  Memory Peak: 1024.50 MB
+  Power Draw: 150.20 W
+  Energy Consumed: 1.87 J
+
+
+SYSTEM REQUIREMENTS
+-------------------
+
+Minimum:
+  - Python 3.8+
+  - 8GB RAM
+  - Can run on CPU
+
+Recommended:
+  - NVIDIA GPU (RTX 20xx/30xx/40xx or Tesla/A100)
+  - CUDA 11.7+
+  - 16GB RAM
+  - 10GB free disk space
+
+
+SUPPORT
+-------
+
+Issues? Check these files:
+  - INSTALL.md - Installation troubleshooting
+  - README.md - FAQ section
+  - verify_installation.py - Diagnostic tool
+
+================================================================================
+Happy Benchmarking!
+================================================================================

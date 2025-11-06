@@ -1,0 +1,40 @@
+# AI Model Benchmarking Configuration
+
+# Models to benchmark
+models:
+  - name: "resnet18"
+    type: "vision"
+    source: "torchvision"
+    input_shape: [1, 3, 224, 224]
+
+# Benchmark settings
+benchmark:
+  warmup_iterations: 5
+  measurement_iterations: 20
+  batch_sizes: [1, 4]
+  precision: ["fp32"]
+  enable_cuda: false
+  enable_cpu: true
+
+# Metrics to collect
+metrics:
+  latency: true
+  throughput: true
+  memory_usage: true
+  gpu_utilization: true
+  energy_consumption: true
+  power_draw: true
+
+# Output settings
+output:
+  save_results: true
+  results_dir: "./results"
+  format: ["json", "csv", "html"]
+  plot_graphs: true
+  verbose: true
+
+# Environment settings
+environment:
+  detect_gpus: true
+  log_system_info: true
+  monitor_temperature: true

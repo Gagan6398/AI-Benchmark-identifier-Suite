@@ -1,0 +1,50 @@
+# NLP Models Benchmark Configuration
+
+models:
+  - name: "bert-base-uncased"
+    type: "nlp"
+    source: "huggingface"
+    max_length: 128
+  
+  - name: "distilbert-base-uncased"
+    type: "nlp"
+    source: "huggingface"
+    max_length: 128
+  
+  - name: "gpt2"
+    type: "nlp"
+    source: "huggingface"
+    max_length: 128
+  
+  - name: "albert-base-v2"
+    type: "nlp"
+    source: "huggingface"
+    max_length: 128
+
+benchmark:
+  warmup_iterations: 5
+  measurement_iterations: 50
+  batch_sizes: [1, 4, 8, 16]
+  precision: ["fp32", "fp16"]
+  enable_cuda: true
+  enable_cpu: false
+
+metrics:
+  latency: true
+  throughput: true
+  memory_usage: true
+  gpu_utilization: true
+  energy_consumption: true
+  power_draw: true
+
+output:
+  save_results: true
+  results_dir: "./results/nlp_benchmark"
+  format: ["json", "csv", "html"]
+  plot_graphs: true
+  verbose: true
+
+environment:
+  detect_gpus: true
+  log_system_info: true
+  monitor_temperature: true
